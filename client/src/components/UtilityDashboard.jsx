@@ -47,7 +47,7 @@ const supplyData = [
 const leakReports = [
   { 
     id: 1, 
-    location: 'Downtown Plaza', 
+    location: 'Mahanagar', 
     severity: 'High', 
     status: 'In Progress',
     reportedBy: 'Sarah J.',
@@ -57,7 +57,7 @@ const leakReports = [
   },
   { 
     id: 2, 
-    location: 'Oak Street & 5th Ave', 
+    location: 'Izzat Nagar', 
     severity: 'Medium', 
     status: 'Assigned',
     reportedBy: 'Mike C.',
@@ -67,7 +67,7 @@ const leakReports = [
   },
   { 
     id: 3, 
-    location: 'Park Avenue', 
+    location: 'Civil Lines', 
     severity: 'Low', 
     status: 'Reported',
     reportedBy: 'Lisa D.',
@@ -77,7 +77,7 @@ const leakReports = [
   },
   { 
     id: 4, 
-    location: 'Main Street', 
+    location: 'Sattalite', 
     severity: 'Medium', 
     status: 'Resolved',
     reportedBy: 'John S.',

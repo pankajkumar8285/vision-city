@@ -165,7 +165,7 @@ export function CitizenPortal() {
                     </div>
                     <div className="p-4 bg-green-50 rounded-lg">
                       <h3 className="font-bold text-green-700">Savings</h3>
-                      <p className="text-2xl font-bold">$47</p>
+                      <p className="text-2xl font-bold">47</p>
                       <p className="text-sm text-gray-600">Money saved this year</p>
                     </div>
                   </div>
@@ -256,7 +256,7 @@ export function CitizenPortal() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="location">Location</Label>
+                      <Label htmlFor="location">Report</Label>
                       <Input
                         id="location"
                         placeholder="Enter street address or landmark"
@@ -265,7 +265,7 @@ export function CitizenPortal() {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="severity">Severity Level</Label>
+                      <Label htmlFor="severity"></Label>
                       <select
                         id="severity"
                         className="w-full p-2 border border-gray-300 rounded-md"
@@ -280,7 +280,7 @@ export function CitizenPortal() {
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="description">Description</Label>
+                      <Label htmlFor="description"></Label>
                       <Textarea
                         id="description"
                         placeholder="Describe the leak in detail..."
@@ -292,7 +292,7 @@ export function CitizenPortal() {
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="image">Upload Photo/Video</Label>
+                  <Label htmlFor="image"></Label>
                   <div className="mt-2 flex items-center gap-4">
                     <Input
                       id="image"

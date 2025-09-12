@@ -6,6 +6,7 @@ import { CitizenPortal } from "./components/CitizenPortal.jsx";
 import { UtilityDashboard } from "./components/UtilityDashboard.jsx";
 import { LogisticsPortal } from "./components/LogisticsPortal.jsx";
 import { TransportPortal } from "./components/TransportPortal.jsx";
+import { WaterPortal} from "./components/WaterPortal.jsx";
 
 const pageVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -42,6 +43,20 @@ export default function App() {
                 className="p-6"
               >
                 <HomePage />
+              </motion.div>
+            }
+          />
+          <Route
+            path="/water"
+            element={
+              <motion.div
+                variants={pageVariants}
+                initial="hidden"
+                animate="show"
+                exit="exit"
+                className="p-6"
+              >
+                <WaterPortal />
               </motion.div>
             }
           />

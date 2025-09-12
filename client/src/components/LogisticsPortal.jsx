@@ -32,7 +32,7 @@ const deliveryOrders = [
   {
     id: 'ORD-001',
     customer: 'Downtown Market',
-    address: '123 Main St, Downtown',
+    address: 'Delapeer, Pilibhit Bypaaa Road',
     items: 15,
     status: 'In Transit',
     driver: 'John Smith',
@@ -43,7 +43,7 @@ const deliveryOrders = [
   {
     id: 'ORD-002',
     customer: 'Tech Solutions Inc',
-    address: '456 Oak Ave, Business District',
+    address: 'Sattelite Bareilly',
     items: 8,
     status: 'Pending',
     driver: 'Unassigned',
@@ -54,7 +54,7 @@ const deliveryOrders = [
   {
     id: 'RET-001',
     customer: 'Green Cafe',
-    address: '789 Park St, Central',
+    address: 'Company Garden, Bareilly',
     items: 3,
     status: 'Scheduled',
     driver: 'Sarah Johnson',
@@ -65,7 +65,7 @@ const deliveryOrders = [
   {
     id: 'ORD-003',
     customer: 'Office Complex',
-    address: '321 Business Blvd, North',
+    address: 'Selection Point, Bareily.',
     items: 22,
     status: 'Delivered',
     driver: 'Mike Wilson',
@@ -76,7 +76,7 @@ const deliveryOrders = [
   {
     id: 'ORD-004',
     customer: 'City Library',
-    address: '555 Knowledge Ave, South',
+    address: 'Civil Lines, Bareilly',
     items: 6,
     status: 'Failed',
     driver: 'Lisa Brown',
@@ -96,10 +96,10 @@ const routeOptimizationData = {
 };
 
 const drivers = [
-  { id: 1, name: 'John Smith', status: 'Active', currentLocation: 'Downtown', deliveries: 3 },
-  { id: 2, name: 'Sarah Johnson', status: 'Active', currentLocation: 'Central Park', deliveries: 2 },
-  { id: 3, name: 'Mike Wilson', status: 'Break', currentLocation: 'North District', deliveries: 4 },
-  { id: 4, name: 'Lisa Brown', status: 'Active', currentLocation: 'Business District', deliveries: 1 },
+  { id: 1, name: 'Akki', status: 'Active', currentLocation: 'Downtown', deliveries: 3 },
+  { id: 2, name: 'Abhisek', status: 'Active', currentLocation: 'Central Park', deliveries: 2 },
+  { id: 3, name: 'Rahul', status: 'Break', currentLocation: 'North District', deliveries: 4 },
+  { id: 4, name: 'Suraj', status: 'Active', currentLocation: 'Business District', deliveries: 1 },
 ];
 
 export function LogisticsPortal() {
