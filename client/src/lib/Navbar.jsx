@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+
+export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const links = [
+    { to: "/", label: "Home" },
+    { to: "/citizen", label: "Citizen Portal" },
+    { to: "/utility", label: "Utility Dashboard" },
+    { to: "/logistics", label: "Logistics Portal" },
+    { to: "/transport", label: "Transport Portal" },
+  ];
+
+  const linkClass =
+    "px-4 py-2 rounded-lg transition-all duration-300 ease-in-out hover:bg-blue-700 hover:text-white hover:scale-105";
+
+  const activeClass =
+    "bg-blue-600 text-white font-semibold shadow-lg shadow-blue-300";
+
+  return (
+    <motion.nav
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 80, damping: 15 }}
+      className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-gray-900/80 text-gray-200 backdrop-blur-md shadow-md"
+    >
+      {/* Brand / Logo */}
+      <motion.div
+        initial={{ x: -50, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        className="text-2xl font-bold text-blue-400 tracking-wide"
+      >
+        NavDrishti
+      </motion.div>
+
+      {/* Desktop Links */}
+      <div className="hidden md:flex gap-6">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === "/"}
+            className={({ isActive }) =>
+              `${linkClass} ${isActive ? activeClass : ""}`
+            }
+          >
+            <motion.span
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative"
+            >
+              {link.label}
+            </motion.span>
+          </NavLink>
+        ))}
+      </div>
+
+      {/* Mobile Menu Button */}
+      <button
+        className="md:hidden p-2 rounded-lg hover:bg-gray-700 transition-colors"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      </button>
+
+      {/* Mobile Menu Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: 100 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 100 }}
+            transition={{ duration: 0.3 }}
+            className="absolute top-full right-0 w-64 bg-gray-900 text-gray-200 shadow-lg rounded-b-lg md:hidden"
+          >
+            <div className="flex flex-col p-4 gap-2">
+              {links.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === "/"}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `${linkClass} ${isActive ? activeClass : ""}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
+  );
+}

@@ -4,6 +4,7 @@ import { Badge } from './ui/badge.jsx';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Droplets, MapPin, TrendingDown, Users, Award, Leaf } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback.jsx';
+import { motion } from "framer-motion";
 
 const waterData = [
   { month: 'Jan', consumption: 240, target: 220 },
@@ -45,29 +46,54 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-primary to-primary/80 text-white py-20">
-        <div className="absolute inset-0 z-0">
-          <ImageWithFallback
-            src="https://images.unsplash.com/photo-1728989164511-8c21cd7928d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydCUyMGNpdHklMjB3YXRlciUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzU3NDkwODg4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Smart City Water Management"
-            className="w-full h-full object-cover opacity-20"
-          />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Resource Management
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-              Empowering citizens and city managers with intelligent water management solutions for a sustainable future.
-            </p>
-            <Button size="lg" variant="secondary" className="bg-secondary hover:bg-secondary/90">
-              <Droplets className="mr-2 h-5 w-5" />
-              Report a Leak
-            </Button>
-          </div>
-        </div>
-      </section>
+      <section className="relative h-screen flex items-center justify-center bg-gradient-to-r from-blue-900/90 via-blue-800/80 to-blue-700/70 text-white overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <ImageWithFallback
+          src="https://images.unsplash.com/photo-1728989164511-8c21cd7928d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydCUyMGNpdHklMjB3YXRlciUyMG1hbmFnZW1lbnR8ZW58MXx8fHwxNzU3NDkwODg4fDA&ixlib=rb-4.1.0&q=80&w=1080"
+          alt="Smart City Water Management"
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/40" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
+        <motion.h1
+          className="text-4xl md:text-6xl font-extrabold drop-shadow-lg"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          Resource Management
+        </motion.h1>
+
+        <motion.p
+          className="mt-6 text-lg md:text-2xl text-gray-200 font-light leading-relaxed"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 1 }}
+        >
+          Empowering citizens and city managers with intelligent water
+          management solutions for a sustainable future.
+        </motion.p>
+
+        <motion.div
+          className="mt-10 flex justify-center"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+        >
+          <Button
+            size="lg"
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 shadow-lg rounded-full px-8 py-4 text-lg"
+          >
+            <Droplets className="h-5 w-5" />
+            Report a Leak
+          </Button>
+        </motion.div>
+      </div>
+    </section>
 
       {/* Interactive Water Dashboard */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
