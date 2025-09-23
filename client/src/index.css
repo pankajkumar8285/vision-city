@@ -233,3 +233,7 @@ html {
 .animate-fadeIn {
   animation: fadeIn 0.35s ease-in-out forwards;
 }
+
+.placeholder\:text-gray-500::placeholder {
+  color: #6b7280; /* darker gray */
+}

@@ -8,11 +8,10 @@ export function Navbar() {
   
   const links = [
     { to: "/", label: "Home" },
-    { to: "/water", label: "Water Portal" },
-    { to: "/citizen", label: "Citizen Portal" },
-    { to: "/utility", label: "Utility Dashboard" },
-    { to: "/logistics", label: "Logistics Portal" },
-    { to: "/transport", label: "Transport Portal" },
+    { to: "/water", label: "Water Resource" },
+    { to: "/utility", label: "Utility Resource" },
+    { to: "/logistics", label: "Logistics Resource" },
+    { to: "/transport", label: "Transport Resource" },
   ];
 
   const linkClass =
@@ -44,7 +43,7 @@ export function Navbar() {
                 <input
                   type="text"
                   placeholder="Search "
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -55,9 +54,9 @@ export function Navbar() {
                 <span>Bareilly</span>
                 <ChevronDown className="h-4 w-4" />
               </div>
-              {/* <button className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors">
-                Sign in
-              </button> */}
+              <button className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">
+                <a href="/auth">Sign in</a>
+              </button>
             </div>
           </div>
         </div>

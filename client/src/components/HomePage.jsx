@@ -6,11 +6,6 @@ import { ImageWithFallback } from './figma/ImageWithFallback.jsx';
 import { motion } from "framer-motion";
 import { BareillyChart } from './BareillyChart.jsx';
 
-
-
-
-
-
 export function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50">
@@ -187,7 +182,7 @@ export function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="outline" className="bg-white text-secondary border-white hover:bg-gray-100">
-              Get Started as Citizen
+              <a href="/auth">Get Started as Citizen</a>
             </Button>
             <Button size="lg" variant="outline" className="bg-white text-secondary border-white hover:bg-gray-100">
               Learn More
